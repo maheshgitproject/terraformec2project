@@ -9,7 +9,7 @@ resource "aws_security_group" "dove-sg" {
 
 resource "aws_vpc_security_group_ingress_rule" "sshfrommyip" {
   security_group_id = aws_security_group.dove-sg.id
-  cidr_ipv4         = ["106.222.209.234/32"]
+  cidr_ipv4         = "106.222.209.234/32"
   from_port         = 22
   ip_protocol       = "tcp"
   to_port           = 22
@@ -17,7 +17,7 @@ resource "aws_vpc_security_group_ingress_rule" "sshfrommyip" {
 
 resource "aws_vpc_security_group_ingress_rule" "allowhttp" {
   security_group_id = aws_security_group.dove-sg.id
-  cidr_ipv6         = ["0.0.0.0/0"]
+  cidr_ipv6         = "::/0"
   from_port         = 80
   ip_protocol       = "tcp"
   to_port           = 80
